@@ -1,0 +1,72 @@
+<!-- ========== CORRECTED HTML TEMPLATE ========== -->
+
+<div class="header">
+  <h1>Our Products</h1>
+  <p>Explore our collection</p>
+</div>
+
+<div class="container">
+  <div class="layout">
+    
+    <!-- LEFT SIDE: Products Section -->
+  <!-- Products Section -->
+<div class="products-section">
+  <div class="product-grid">
+    <div class="product-card" *ngFor="let product of products">
+      <img [src]="product.image" [alt]="product.name" />
+      <h3>{{ product.name }}</h3>
+      <p class="desc">{{ product.description }}</p>
+      <p class="price" *ngIf="product.price > 0">${{ product.price }}</p>
+      <button (click)="addToCart(product)">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+    <!-- RIGHT SIDE: Articles & Registration -->
+    <div class="sidebar">
+      
+      <!-- Articles Section -->
+      <div class="articles-section">
+        <h2>Articles</h2>
+      <div class="articles-list">
+  <div class="article-card" *ngFor="let article of articles">
+    <h3>{{ article.title }}</h3>
+    <p>{{ article.description }}</p>
+    <small>Published: {{ article.createdAt | date:'mediumDate' }}</small>
+
+    <div class="article-actions">
+      <button (click)="editArticle(article)">Edit</button>
+      <button (click)="deleteArticle(article)">Delete</button>
+    </div>
+  </div>
+</div>
+      </div>
+
+      <!-- Registration Form -->
+     <div class="register-card">
+  <h2>User Registration</h2>
+  <form (ngSubmit)="register()">
+    <input type="text" placeholder="Full Name" [(ngModel)]="user.userName" name="userName" required />
+    <input type="email" placeholder="Email" [(ngModel)]="user.Email" name="Email" required />
+    <input type="password" placeholder="Password" [(ngModel)]="user.Password" name="Password" required />
+    <button type="submit">Register</button>
+  </form>
+</div>
+
+
+<!-- Include Modal -->
+<app-edit-article-modal
+  *ngIf="editingArticle"
+  [article]="editingArticle"
+  (close)="editingArticle = null"
+  (updated)="loadArticles()"
+></app-edit-article-modal>
+
+<app-edit-cart-modal
+  *ngIf="showCartForm"
+  [showCartForm]="showCartForm"
+  [selectedProduct]="selectedProduct"
+  (close)="closeCartForm()"
+  (update)="updateProductInCart($event)"
+  (delete)="deleteProductFromCart($event)"
+></app-edit-cart-modal>

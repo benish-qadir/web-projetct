@@ -1,0 +1,90 @@
+<!-- Cart Form Modal -->
+<div class="modal-backdrop" *ngIf="showCartForm" (click)="closeForm()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h2>Edit Product in Cart</h2>
+
+    <form #productForm="ngForm" (ngSubmit)="updateProduct()">
+      <div class="form-group">
+        <label for="productName">Product Name *</label>
+        <input
+          id="productName"
+          type="text"
+          [(ngModel)]="currentProduct.name"
+          name="name"
+          placeholder="Enter product name"
+          required
+          #nameInput="ngModel"
+        />
+        <span class="error" *ngIf="nameInput.invalid && nameInput.touched">
+          Product name is required
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="productDescription">Description *</label>
+        <textarea
+          id="productDescription"
+          [(ngModel)]="currentProduct.description"
+          name="description"
+          placeholder="Enter product description"
+          required
+          #descInput="ngModel"
+        ></textarea>
+        <span class="error" *ngIf="descInput.invalid && descInput.touched">
+          Description is required
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="productPrice">Price *</label>
+        <input
+          id="productPrice"
+          type="number"
+          [(ngModel)]="currentProduct.price"
+          name="price"
+          placeholder="0.00"
+          min="0"
+          step="0.01"
+          required
+          #priceInput="ngModel"
+        />
+        <span class="error" *ngIf="priceInput.invalid && priceInput.touched">
+          Valid price is required
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="productImage">Image URL *</label>
+        <input
+          id="productImage"
+          type="url"
+          [(ngModel)]="currentProduct.image"
+          name="image"
+          placeholder="https://example.com/image.jpg"
+          required
+          #imageInput="ngModel"
+        />
+        <span class="error" *ngIf="imageInput.invalid && imageInput.touched">
+          Valid image URL is required
+        </span>
+      </div>
+
+      <!-- Image Preview -->
+      <div class="image-preview" *ngIf="currentProduct.image">
+        <img [src]="currentProduct.image" alt="Preview" />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="productForm.invalid" class="btn-update">
+          Update Product
+        </button>
+        <button type="button" (click)="deleteProduct()" class="btn-delete">
+          Delete Product
+        </button>
+        <button type="button" (click)="closeForm()" class="btn-cancel">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
